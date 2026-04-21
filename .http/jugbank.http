@@ -1,0 +1,54 @@
+### Jugbank HTTP requests (IntelliJ HTTP Client)
+@baseUrl = http://localhost:8080
+@accountId = 00000000-0000-0000-0000-000000000001
+@sourceAccountId = 00000000-0000-0000-0000-000000000001
+@destinationAccountId = 00000000-0000-0000-0000-000000000002
+
+### Create account
+POST {{baseUrl}}/v1/accounts
+Content-Type: application/json
+
+{
+  "accountNumber": "123456",
+  "agency": "0001",
+  "ownerId": "9d451360-5578-4a20-bbd2-dcf0baae2ec7",
+  "initialBalance": 0
+}
+
+### Find account by ID
+GET {{baseUrl}}/v1/accounts/{{accountId}}
+Accept: application/json
+
+### Deposit
+POST {{baseUrl}}/v1/accounts/{{accountId}}/deposits
+Content-Type: application/json
+
+{
+  "value": 150.00
+}
+
+### Withdraw
+POST {{baseUrl}}/v1/accounts/{{accountId}}/withdrawals
+Content-Type: application/json
+
+{
+  "value": 50.00
+}
+
+### Transfer
+POST {{baseUrl}}/v1/accounts/{{sourceAccountId}}/transfers
+Content-Type: application/json
+
+{
+  "destinationAccountId": "{{destinationAccountId}}",
+  "value": 75.00
+}
+
+### Block account
+PATCH {{baseUrl}}/v1/accounts/{{accountId}}/status/blocked
+Accept: application/json
+
+### Activate account
+PATCH {{baseUrl}}/v1/accounts/{{accountId}}/status/active
+Accept: application/json
+
