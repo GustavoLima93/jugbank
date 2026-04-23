@@ -28,6 +28,30 @@ public class JugAccount {
     private JugAccountStatus status;
     private final Instant createdAt;
     private Instant updatedAt;
+    private final Long version;
+
+    public JugAccount(
+            UUID id,
+            String accountNumber,
+            String agency,
+            UUID ownerId,
+            JugAccountStatus status,
+            Instant createdAt,
+            Instant updatedAt,
+            Long version
+    ) {
+        this(
+                id,
+                accountNumber,
+                agency,
+                ownerId,
+                BigDecimal.ZERO,
+                status,
+                createdAt,
+                updatedAt,
+                version
+        );
+    }
 
     public JugAccount(
             UUID id,
@@ -37,7 +61,8 @@ public class JugAccount {
             BigDecimal balance,
             JugAccountStatus status,
             Instant createdAt,
-            Instant updatedAt
+            Instant updatedAt,
+            Long version
     ) {
         this.id = validateRequired(id, DomainErrorMessages.FIELD_ACCOUNT_ID);
         this.accountNumber = validateText(accountNumber, DomainErrorMessages.FIELD_ACCOUNT_NUMBER);
@@ -47,6 +72,7 @@ public class JugAccount {
         this.status = validateRequired(status, DomainErrorMessages.FIELD_ACCOUNT_STATUS);
         this.createdAt = validateRequired(createdAt, DomainErrorMessages.FIELD_CREATED_AT);
         this.updatedAt = validateRequired(updatedAt, DomainErrorMessages.FIELD_UPDATED_AT);
+        this.version = version;
     }
 
     public void deposit(final BigDecimal value) {
@@ -196,15 +222,20 @@ public class JugAccount {
         return updatedAt;
     }
 
+    public Long getVersion() {
+        return version;
+    }
+
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         JugAccount that = (JugAccount) o;
-        return Objects.equals(id, that.id) && Objects.equals(accountNumber, that.accountNumber) && Objects.equals(agency, that.agency) && Objects.equals(ownerId, that.ownerId) && Objects.equals(balance, that.balance) && status == that.status && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt);
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, accountNumber, agency, ownerId, balance, status, createdAt, updatedAt);
+        return Objects.hash(id);
     }
 }

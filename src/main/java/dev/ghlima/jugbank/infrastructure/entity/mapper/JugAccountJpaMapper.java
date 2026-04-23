@@ -16,7 +16,8 @@ public record JugAccountJpaMapper(
         BigDecimal balance,
         JugAccountStatus status,
         Instant createdAt,
-        Instant updatedAt
+        Instant updatedAt,
+        Long version
 ) {
 
     public static JugAccountJpaMapper fromDomain(final JugAccount domain) {
@@ -28,7 +29,8 @@ public record JugAccountJpaMapper(
                 domain.getBalance(),
                 domain.getStatus(),
                 domain.getCreatedAt(),
-                domain.getUpdatedAt()
+                domain.getUpdatedAt(),
+                domain.getVersion()
         );
     }
 
@@ -41,7 +43,8 @@ public record JugAccountJpaMapper(
                 entity.getBalance(),
                 entity.getStatus(),
                 entity.getCreatedAt(),
-                entity.getUpdatedAt()
+                entity.getUpdatedAt(),
+                entity.getVersion()
         );
     }
 
@@ -55,11 +58,12 @@ public record JugAccountJpaMapper(
         entity.setStatus(status);
         entity.setCreatedAt(createdAt);
         entity.setUpdatedAt(updatedAt);
+        entity.setVersion(version);
         return entity;
     }
 
     public JugAccount toDomain() {
-        return new JugAccount(id, accountNumber, agency, ownerId, balance, status, createdAt, updatedAt);
+        return new JugAccount(id, accountNumber, agency, ownerId, balance, status, createdAt, updatedAt, version);
     }
 }
 

@@ -5,6 +5,7 @@ import dev.ghlima.jugbank.domain.exception.AccountNotFoundException;
 import dev.ghlima.jugbank.domain.exception.DomainErrorMessages;
 import dev.ghlima.jugbank.domain.exception.RequiredFieldException;
 import dev.ghlima.jugbank.domain.repository.JugAccountRepository;
+import dev.ghlima.jugbank.domain.repository.UnitOfWork;
 import dev.ghlima.jugbank.domain.service.JugAccountService;
 
 import java.math.BigDecimal;
@@ -13,14 +14,21 @@ import java.util.UUID;
 public class DomainJugAccountService implements JugAccountService {
 
     private final JugAccountRepository jugAccountRepository;
+    private final UnitOfWork unitOfWork;
 
-    public DomainJugAccountService(final JugAccountRepository jugAccountRepository) {
+    public DomainJugAccountService(
+            final JugAccountRepository jugAccountRepository,
+            final UnitOfWork unitOfWork
+    ) {
         this.jugAccountRepository = validateRequired(jugAccountRepository, DomainErrorMessages.FIELD_JUG_ACCOUNT_REPOSITORY);
+        this.unitOfWork = validateRequired(unitOfWork, DomainErrorMessages.FIELD_JUG_UNITOFWORK);
     }
 
     @Override
     public JugAccount create(final JugAccount jugAccount) {
-        return jugAccountRepository.save(validateRequired(jugAccount, DomainErrorMessages.FIELD_JUG_ACCOUNT));
+        return unitOfWork.execute(() ->
+                jugAccountRepository.save(validateRequired(jugAccount, DomainErrorMessages.FIELD_JUG_ACCOUNT))
+        );
     }
 
     @Override
@@ -30,41 +38,51 @@ public class DomainJugAccountService implements JugAccountService {
 
     @Override
     public JugAccount deposit(final UUID accountId, final BigDecimal value) {
-        final JugAccount account = findAccountOrThrow(accountId);
-        account.deposit(value);
-        return jugAccountRepository.save(account);
+        return unitOfWork.execute(() -> {
+            final JugAccount account = findAccountOrThrow(accountId);
+            account.deposit(value);
+            return jugAccountRepository.save(account);
+        });
     }
 
     @Override
     public JugAccount withdraw(final UUID accountId, final BigDecimal value) {
-        final JugAccount account = findAccountOrThrow(accountId);
-        account.withdraw(value);
-        return jugAccountRepository.save(account);
+        return unitOfWork.execute(() -> {
+            final JugAccount account = findAccountOrThrow(accountId);
+            account.withdraw(value);
+            return jugAccountRepository.save(account);
+        });
     }
 
     @Override
     public JugAccount transfer(final UUID sourceAccountId, final UUID destinationAccountId, final BigDecimal value) {
-        final JugAccount sourceAccount = findAccountOrThrow(sourceAccountId);
-        final JugAccount destinationAccount = findAccountOrThrow(destinationAccountId);
+        return unitOfWork.execute(() -> {
+            final JugAccount sourceAccount = findAccountOrThrow(sourceAccountId);
+            final JugAccount destinationAccount = findAccountOrThrow(destinationAccountId);
 
-        sourceAccount.transfer(value, destinationAccount);
+            sourceAccount.transfer(value, destinationAccount);
 
-        jugAccountRepository.save(destinationAccount);
-        return jugAccountRepository.save(sourceAccount);
+            jugAccountRepository.save(destinationAccount);
+            return jugAccountRepository.save(sourceAccount);
+        });
     }
 
     @Override
     public JugAccount block(final UUID accountId) {
-        final JugAccount account = findAccountOrThrow(accountId);
-        account.block();
-        return jugAccountRepository.save(account);
+        return unitOfWork.execute(() -> {
+            final JugAccount account = findAccountOrThrow(accountId);
+            account.block();
+            return jugAccountRepository.save(account);
+        });
     }
 
     @Override
     public JugAccount activate(final UUID accountId) {
-        final JugAccount account = findAccountOrThrow(accountId);
-        account.activate();
-        return jugAccountRepository.save(account);
+        return unitOfWork.execute(() -> {
+            final JugAccount account = findAccountOrThrow(accountId);
+            account.activate();
+            return jugAccountRepository.save(account);
+        });
     }
 
     private JugAccount findAccountOrThrow(final UUID accountId) {

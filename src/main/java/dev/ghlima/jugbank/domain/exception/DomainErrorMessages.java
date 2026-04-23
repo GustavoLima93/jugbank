@@ -14,7 +14,7 @@ public final class DomainErrorMessages {
     public static final String FIELD_BALANCE = "Balance";
     public static final String FIELD_JUG_ACCOUNT = "JugAccount";
     public static final String FIELD_JUG_ACCOUNT_REPOSITORY = "JugAccountRepository";
-
+    public static final String FIELD_JUG_UNITOFWORK = "UnitOfWork";
     public static final String REQUIRED_FIELD_TEMPLATE = "%s is required";
     public static final String ACCOUNT_ALREADY_BLOCKED = "Account is already blocked";
     public static final String ACCOUNT_ALREADY_ACTIVE = "Account is already active";

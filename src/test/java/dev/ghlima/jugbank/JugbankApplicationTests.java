@@ -1,6 +1,6 @@
 package dev.ghlima.jugbank;
 
-import dev.ghlima.jugbank.application.port.in.JugAccountUseCase;
+import dev.ghlima.jugbank.domain.service.JugAccountService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -16,7 +16,7 @@ class JugbankApplicationTests {
 
 	@Test
 	void contextLoads() {
-		assertNotNull(applicationContext.getBean(JugAccountUseCase.class));
+		assertNotNull(applicationContext.getBean(JugAccountService.class));
 	}
 
 }

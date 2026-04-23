@@ -1,6 +1,6 @@
 ### Jugbank HTTP requests (IntelliJ HTTP Client)
 @baseUrl = http://localhost:8080
-@accountId = 00000000-0000-0000-0000-000000000001
+@accountId = 59900cfc-06bd-4f19-b933-3d6b6e53a122
 @sourceAccountId = 00000000-0000-0000-0000-000000000001
 @destinationAccountId = 00000000-0000-0000-0000-000000000002
 
@@ -11,8 +11,7 @@ Content-Type: application/json
 {
   "accountNumber": "123456",
   "agency": "0001",
-  "ownerId": "9d451360-5578-4a20-bbd2-dcf0baae2ec7",
-  "initialBalance": 0
+  "ownerId": "9d451360-5578-4a20-bbd2-dcf0baae2ec7"
 }
 
 ### Find account by ID

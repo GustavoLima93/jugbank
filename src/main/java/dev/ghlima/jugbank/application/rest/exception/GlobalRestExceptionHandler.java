@@ -14,6 +14,7 @@ import dev.ghlima.jugbank.domain.exception.RequiredFieldException;
 import dev.ghlima.jugbank.domain.exception.TransferToSameAccountException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -45,6 +46,14 @@ public class GlobalRestExceptionHandler {
             final HttpServletRequest request
     ) {
         return build(HttpStatus.CONFLICT, ex, request, List.of());
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ApiErrorResponse> handleConcurrencyConflict(
+            final OptimisticLockingFailureException ex,
+            final HttpServletRequest request
+    ) {
+        return build(HttpStatus.CONFLICT, "Concurrent modification detected. Please retry.", request, List.of());
     }
 
     @ExceptionHandler({

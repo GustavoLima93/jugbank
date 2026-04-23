@@ -27,7 +27,6 @@ public class H2JugAccountRepository implements JugAccountRepository {
 
 
     @Override
-    @Transactional
     public JugAccount save(final JugAccount jugAccount) {
         final JugAccount accountToSave = Objects.requireNonNull(jugAccount, "JugAccount is required");
 
@@ -41,7 +40,6 @@ public class H2JugAccountRepository implements JugAccountRepository {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<JugAccount> findById(final UUID id) {
         if (id == null) {
             return Optional.empty();
@@ -53,7 +51,6 @@ public class H2JugAccountRepository implements JugAccountRepository {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<JugAccount> findByAccountNumberAndAgency(final String accountNumber, final String agency) {
         if (accountNumber == null || agency == null) {
             return Optional.empty();

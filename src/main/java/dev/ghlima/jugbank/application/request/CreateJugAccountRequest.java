@@ -10,8 +10,7 @@ import java.util.UUID;
 public record CreateJugAccountRequest(
         @NotBlank String accountNumber,
         @NotBlank String agency,
-        @NotNull UUID ownerId,
-        @NotNull @DecimalMin(value = "0.00") BigDecimal initialBalance
+        @NotNull UUID ownerId
 ) {
 }
 

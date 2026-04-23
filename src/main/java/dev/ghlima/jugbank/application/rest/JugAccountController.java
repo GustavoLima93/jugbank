@@ -4,7 +4,7 @@ import dev.ghlima.jugbank.application.request.AmountOperationRequest;
 import dev.ghlima.jugbank.application.request.CreateJugAccountRequest;
 import dev.ghlima.jugbank.application.request.TransferRequest;
 import dev.ghlima.jugbank.application.response.JugAccountResponse;
-import dev.ghlima.jugbank.application.service.TransactionalJugAccountService;
+import dev.ghlima.jugbank.domain.service.JugAccountService;
 import dev.ghlima.jugbank.domain.entity.JugAccount;
 import dev.ghlima.jugbank.domain.entity.enums.JugAccountStatus;
 import jakarta.validation.Valid;
@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.time.Instant;
 import java.util.UUID;
@@ -28,9 +29,9 @@ import java.util.UUID;
 @Validated
 @RequestMapping("/v1/accounts")
 public class JugAccountController {
-    private final TransactionalJugAccountService jugAccountService;
+    private final JugAccountService jugAccountService;
 
-    public JugAccountController(final TransactionalJugAccountService jugAccountService) {
+    public JugAccountController(final JugAccountService jugAccountService) {
         this.jugAccountService = jugAccountService;
     }
 
@@ -43,10 +44,10 @@ public class JugAccountController {
                 request.accountNumber(),
                 request.agency(),
                 request.ownerId(),
-                request.initialBalance(),
                 JugAccountStatus.ACTIVE,
                 now,
-                now
+                now,
+                null
         );
 
         final JugAccount createdAccount = jugAccountService.create(accountToCreate);
